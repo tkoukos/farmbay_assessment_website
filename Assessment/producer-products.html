@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My products</title>
+  <style>
+
+    :root {
+      --green: #2f6b3a;
+      --green-dark: #1b3d24;
+      --leaf: #8fbf6a;
+      --sun: #e0a526;
+      --bg: #f2f5ef;
+      --card: #ffffff;
+      --ink: #1d2a20;
+      --muted: #5d6b60;
+      --line: #dbe3d6;
+      --danger: #b3382c;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--green);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--sun);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    /* App header + navigation (mobile first) */
+    .site-header {
+      background: var(--green-dark);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .nav-toggle {
+      background: none;
+      border: 1px solid var(--leaf);
+      color: #fff;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .main-nav {
+      display: none;
+      list-style: none;
+      margin: 0;
+      padding: 0 16px 12px;
+    }
+
+    .nav-check {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .nav-check:checked~.main-nav {
+      display: block;
+    }
+
+    .nav-check:focus-visible~.header-bar .nav-toggle {
+      outline: 3px solid var(--sun);
+      outline-offset: 2px;
+    }
+
+    .main-nav a {
+      display: block;
+      padding: 12px 8px;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+
+    .main-nav a:hover,
+    .main-nav a[aria-current="page"] {
+      background: var(--green);
+    }
+
+    /* Layout */
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin: 0 0 4px;
+    }
+
+    .lead {
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+
+    .toolbar {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .toolbar input,
+    .toolbar select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 1rem;
+      background: #fff;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-img {
+      height: 150px;
+      background: linear-gradient(135deg, var(--leaf), var(--green));
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .card-body h2 {
+      font-size: 1.1rem;
+      margin: 0;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .price {
+      font-weight: 700;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 10px;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--green);
+      background: var(--green);
+      color: #fff;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background: var(--green-dark);
+    }
+
+    .btn.secondary {
+      background: #fff;
+      color: var(--green);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn.fav[aria-pressed="true"] {
+      background: var(--sun);
+      border-color: var(--sun);
+      color: var(--ink);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: #fff3d6;
+      color: #7a5600;
+    }
+
+    .badge.ready,
+    .badge.delivered,
+    .badge.active {
+      background: #dff1d8;
+      color: #1f5a2a;
+    }
+
+    .badge.blocked {
+      background: #f8dcd8;
+      color: var(--danger);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: #eaf0e6;
+      font-size: 0.9rem;
+    }
+
+    /* Medium: tablets (>= 768px) */
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .toolbar {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+
+      main {
+        padding: 28px 24px 56px;
+      }
+    }
+
+    /* Large: desktop (>= 1100px): nav moves inline */
+    @media (min-width: 1100px) {
+      .nav-toggle {
+        display: none;
+      }
+
+      .header-bar {
+        padding-bottom: 0;
+      }
+
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+      }
+
+      .header-bar,
+      .main-nav {
+        max-width: none;
+        margin: 0;
+      }
+
+      .main-nav,
+      .nav-check:checked~.main-nav {
+        display: flex;
+        gap: 4px;
+        padding: 0;
+      }
+
+      .main-nav a {
+        padding: 10px 14px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+
+      .btn,
+      .card {
+        transition: box-shadow 0.15s, background 0.15s;
+      }
+
+      .card:hover {
+        box-shadow: 0 6px 18px rgba(27, 61, 36, 0.12);
+      }
+    }
+
+    /* Producer products */
+    .page-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 16px;
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary.btn {
+      display: block;
+      text-align: center;
+    }
+
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 12px;
+    }
+
+    .form-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr;
+    }
+
+    .form-grid label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+
+    .form-grid input,
+    .form-grid select,
+    .form-grid textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font: inherit;
+      background: #fff;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .product-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr;
+      margin-top: 20px;
+    }
+
+    .product-actions {
+      display: grid;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 10px;
+    }
+
+    .product-actions .form-card {
+      margin-top: 8px;
+      padding: 12px;
+    }
+
+    .confirm {
+      background: #f8dcd8;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+
+    .confirm p {
+      margin: 0 0 10px;
+    }
+
+    .add-product>summary {
+      display: inline-block;
+    }
+
+    @media (min-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .form-grid .full {
+        grid-column: 1 / -1;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <input type="checkbox" id="nav-check" class="nav-check" aria-label="Open menu">
+    <div class="header-bar">
+      <a class="brand" href="producer-view.html">FarmBay</a>
+      <label class="nav-toggle" for="nav-check">Menu</label>
+    </div>
+    <ul class="main-nav" id="mainNav">
+      <li><a href="producer-view.html">Pending orders</a></li>
+      <li><a href="producer-products.html" aria-current="page">My products</a></li>
+      <li><a href="producer-history.html">Order history</a></li>
+      <li><a href="login.html">Log out</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div>
+        <h1>My products</h1>
+        <p class="lead" style="margin:0">Add, edit or remove the products members can order.</p>
+      </div>
+    </div>
+
+    <details class="add-product">
+      <summary class="btn">+ Add new product</summary>
+      <div class="form-card">
+        <h2>New product</h2>
+        <div class="form-grid">
+          <div><label for="nnew">Product name</label><input id="nnew" type="text" value=""
+              placeholder="e.g. Cherry tomatoes" required></div>
+          <div><label for="cnew">Category</label><select id="cnew">
+              <option selected>Vegetables</option>
+              <option>Fruit</option>
+              <option>Dairy</option>
+              <option>Honey</option>
+              <option>Herbs</option>
+            </select></div>
+          <div><label for="pnew">Price (€)</label><input id="pnew" type="number" step="0.01" min="0" value=""
+              placeholder="0.00" required></div>
+          <div><label for="unew">Sold per</label><select id="unew">
+              <option selected>kg</option>
+              <option>jar</option>
+              <option>bunch</option>
+              <option>piece</option>
+            </select></div>
+          <div><label for="snew">Stock available</label><input id="snew" type="number" min="0" value="" placeholder="0">
+          </div>
+          <div><label for="inew">Photo</label><input id="inew" type="file" accept="image/*"></div>
+          <div class="full"><label for="dnew">Description</label><textarea id="dnew" rows="3"
+              placeholder="Tell members about this product"></textarea></div>
+        </div>
+        <div class="form-actions"><button class="btn" type="button">Add product</button></div>
+      </div>
+    </details>
+
+    <section class="product-grid" aria-label="Your products">
+      <article class="card">
+        <div class="card-img"></div>
+        <div class="card-body">
+          <h2>Cherry tomatoes</h2>
+          <p class="meta">Vegetables · 40 kg left <span class="badge active">In stock</span></p>
+          <p class="price">€3.50 / kg</p>
+          <div class="product-actions">
+            <details>
+              <summary class="btn secondary">Edit</summary>
+              <div class="form-card">
+                <div class="form-grid">
+                  <div><label for="n1">Product name</label><input id="n1" type="text" value="Cherry tomatoes"
+                      placeholder="e.g. Cherry tomatoes" required></div>
+                  <div><label for="c1">Category</label><select id="c1">
+                      <option selected>Vegetables</option>
+                      <option>Fruit</option>
+                      <option>Dairy</option>
+                      <option>Honey</option>
+                      <option>Herbs</option>
+                    </select></div>
+                  <div><label for="p1">Price (€)</label><input id="p1" type="number" step="0.01" min="0" value="3.50"
+                      placeholder="0.00" required></div>
+                  <div><label for="u1">Sold per</label><select id="u1">
+                      <option selected>kg</option>
+                      <option>jar</option>
+                      <option>bunch</option>
+                      <option>piece</option>
+                    </select></div>
+                  <div><label for="s1">Stock available</label><input id="s1" type="number" min="0" value="40"
+                      placeholder="0"></div>
+                  <div><label for="i1">Photo</label><input id="i1" type="file" accept="image/*"></div>
+                  <div class="full"><label for="d1">Description</label><textarea id="d1" rows="3"
+                      placeholder="Tell members about this product">Sweet vine-ripened tomatoes, picked this week.</textarea>
+                  </div>
+                </div>
+                <div class="form-actions"><button class="btn" type="button">Save changes</button></div>
+              </div>
+            </details>
+            <details>
+              <summary class="btn danger">Delete</summary>
+              <div class="confirm">
+                <p>Delete Cherry tomatoes? This can't be undone.</p>
+                <button class="btn danger" type="button">Yes, delete</button>
+              </div>
+            </details>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-img"></div>
+        <div class="card-body">
+          <h2>Cucumbers</h2>
+          <p class="meta">Vegetables · 25 kg left <span class="badge active">In stock</span></p>
+          <p class="price">€2.20 / kg</p>
+          <div class="product-actions">
+            <details>
+              <summary class="btn secondary">Edit</summary>
+              <div class="form-card">
+                <div class="form-grid">
+                  <div><label for="n2">Product name</label><input id="n2" type="text" value="Cucumbers"
+                      placeholder="e.g. Cherry tomatoes" required></div>
+                  <div><label for="c2">Category</label><select id="c2">
+                      <option selected>Vegetables</option>
+                      <option>Fruit</option>
+                      <option>Dairy</option>
+                      <option>Honey</option>
+                      <option>Herbs</option>
+                    </select></div>
+                  <div><label for="p2">Price (€)</label><input id="p2" type="number" step="0.01" min="0" value="2.20"
+                      placeholder="0.00" required></div>
+                  <div><label for="u2">Sold per</label><select id="u2">
+                      <option selected>kg</option>
+                      <option>jar</option>
+                      <option>bunch</option>
+                      <option>piece</option>
+                    </select></div>
+                  <div><label for="s2">Stock available</label><input id="s2" type="number" min="0" value="25"
+                      placeholder="0"></div>
+                  <div><label for="i2">Photo</label><input id="i2" type="file" accept="image/*"></div>
+                  <div class="full"><label for="d2">Description</label><textarea id="d2" rows="3"
+                      placeholder="Tell members about this product">Crisp greenhouse cucumbers.</textarea></div>
+                </div>
+                <div class="form-actions"><button class="btn" type="button">Save changes</button></div>
+              </div>
+            </details>
+            <details>
+              <summary class="btn danger">Delete</summary>
+              <div class="confirm">
+                <p>Delete Cucumbers? This can't be undone.</p>
+                <button class="btn danger" type="button">Yes, delete</button>
+              </div>
+            </details>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-img"></div>
+        <div class="card-body">
+          <h2>Green peppers</h2>
+          <p class="meta">Vegetables · 8 kg left <span class="badge">Low stock</span></p>
+          <p class="price">€2.80 / kg</p>
+          <div class="product-actions">
+            <details>
+              <summary class="btn secondary">Edit</summary>
+              <div class="form-card">
+                <div class="form-grid">
+                  <div><label for="n3">Product name</label><input id="n3" type="text" value="Green peppers"
+                      placeholder="e.g. Cherry tomatoes" required></div>
+                  <div><label for="c3">Category</label><select id="c3">
+                      <option selected>Vegetables</option>
+                      <option>Fruit</option>
+                      <option>Dairy</option>
+                      <option>Honey</option>
+                      <option>Herbs</option>
+                    </select></div>
+                  <div><label for="p3">Price (€)</label><input id="p3" type="number" step="0.01" min="0" value="2.80"
+                      placeholder="0.00" required></div>
+                  <div><label for="u3">Sold per</label><select id="u3">
+                      <option selected>kg</option>
+                      <option>jar</option>
+                      <option>bunch</option>
+                      <option>piece</option>
+                    </select></div>
+                  <div><label for="s3">Stock available</label><input id="s3" type="number" min="0" value="8"
+                      placeholder="0"></div>
+                  <div><label for="i3">Photo</label><input id="i3" type="file" accept="image/*"></div>
+                  <div class="full"><label for="d3">Description</label><textarea id="d3" rows="3"
+                      placeholder="Tell members about this product">Mild green peppers, good for stuffing.</textarea>
+                  </div>
+                </div>
+                <div class="form-actions"><button class="btn" type="button">Save changes</button></div>
+              </div>
+            </details>
+            <details>
+              <summary class="btn danger">Delete</summary>
+              <div class="confirm">
+                <p>Delete Green peppers? This can't be undone.</p>
+                <button class="btn danger" type="button">Yes, delete</button>
+              </div>
+            </details>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-img"></div>
+        <div class="card-body">
+          <h2>Basil</h2>
+          <p class="meta">Herbs · 30 bunch left <span class="badge active">In stock</span></p>
+          <p class="price">€1.20 / bunch</p>
+          <div class="product-actions">
+            <details>
+              <summary class="btn secondary">Edit</summary>
+              <div class="form-card">
+                <div class="form-grid">
+                  <div><label for="n4">Product name</label><input id="n4" type="text" value="Basil"
+                      placeholder="e.g. Cherry tomatoes" required></div>
+                  <div><label for="c4">Category</label><select id="c4">
+                      <option>Vegetables</option>
+                      <option>Fruit</option>
+                      <option>Dairy</option>
+                      <option>Honey</option>
+                      <option selected>Herbs</option>
+                    </select></div>
+                  <div><label for="p4">Price (€)</label><input id="p4" type="number" step="0.01" min="0" value="1.20"
+                      placeholder="0.00" required></div>
+                  <div><label for="u4">Sold per</label><select id="u4">
+                      <option>kg</option>
+                      <option>jar</option>
+                      <option selected>bunch</option>
+                      <option>piece</option>
+                    </select></div>
+                  <div><label for="s4">Stock available</label><input id="s4" type="number" min="0" value="30"
+                      placeholder="0"></div>
+                  <div><label for="i4">Photo</label><input id="i4" type="file" accept="image/*"></div>
+                  <div class="full"><label for="d4">Description</label><textarea id="d4" rows="3"
+                      placeholder="Tell members about this product">Fresh basil, cut in the morning.</textarea></div>
+                </div>
+                <div class="form-actions"><button class="btn" type="button">Save changes</button></div>
+              </div>
+            </details>
+            <details>
+              <summary class="btn danger">Delete</summary>
+              <div class="confirm">
+                <p>Delete Basil? This can't be undone.</p>
+                <button class="btn danger" type="button">Yes, delete</button>
+              </div>
+            </details>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+
+</html>

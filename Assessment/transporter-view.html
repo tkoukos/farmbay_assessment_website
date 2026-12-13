@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ready to deliver</title>
+  <style>
+    :root {
+      --green: #2f6b3a;
+      --green-dark: #1b3d24;
+      --leaf: #8fbf6a;
+      --sun: #e0a526;
+      --bg: #f2f5ef;
+      --card: #ffffff;
+      --ink: #1d2a20;
+      --muted: #5d6b60;
+      --line: #dbe3d6;
+      --danger: #b3382c;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--green);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--sun);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    /* App header + navigation (mobile first) */
+    .site-header {
+      background: var(--green-dark);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .nav-toggle {
+      background: none;
+      border: 1px solid var(--leaf);
+      color: #fff;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .main-nav {
+      display: none;
+      list-style: none;
+      margin: 0;
+      padding: 0 16px 12px;
+    }
+
+    .nav-check {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .nav-check:checked~.main-nav {
+      display: block;
+    }
+
+    .nav-check:focus-visible~.header-bar .nav-toggle {
+      outline: 3px solid var(--sun);
+      outline-offset: 2px;
+    }
+
+    .main-nav a {
+      display: block;
+      padding: 12px 8px;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+
+    .main-nav a:hover,
+    .main-nav a[aria-current="page"] {
+      background: var(--green);
+    }
+
+    /* Layout */
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin: 0 0 4px;
+    }
+
+    .lead {
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+
+    .toolbar {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .toolbar input,
+    .toolbar select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 1rem;
+      background: #fff;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-img {
+      height: 150px;
+      background: linear-gradient(135deg, var(--leaf), var(--green));
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .card-body h2 {
+      font-size: 1.1rem;
+      margin: 0;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .price {
+      font-weight: 700;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 10px;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--green);
+      background: var(--green);
+      color: #fff;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background: var(--green-dark);
+    }
+
+    .btn.secondary {
+      background: #fff;
+      color: var(--green);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn.fav[aria-pressed="true"] {
+      background: var(--sun);
+      border-color: var(--sun);
+      color: var(--ink);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: #fff3d6;
+      color: #7a5600;
+    }
+
+    .badge.ready,
+    .badge.delivered,
+    .badge.active {
+      background: #dff1d8;
+      color: #1f5a2a;
+    }
+
+    .badge.blocked {
+      background: #f8dcd8;
+      color: var(--danger);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: #eaf0e6;
+      font-size: 0.9rem;
+    }
+
+    /* Medium: tablets (>= 768px) */
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .toolbar {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+
+      main {
+        padding: 28px 24px 56px;
+      }
+    }
+
+    /* Large: desktop (>= 1100px): nav moves inline */
+    @media (min-width: 1100px) {
+      .nav-toggle {
+        display: none;
+      }
+
+      .header-bar {
+        padding-bottom: 0;
+      }
+
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+      }
+
+      .header-bar,
+      .main-nav {
+        max-width: none;
+        margin: 0;
+      }
+
+      .main-nav,
+      .nav-check:checked~.main-nav {
+        display: flex;
+        gap: 4px;
+        padding: 0;
+      }
+
+      .main-nav a {
+        padding: 10px 14px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+
+      .btn,
+      .card {
+        transition: box-shadow 0.15s, background 0.15s;
+      }
+
+      .card:hover {
+        box-shadow: 0 6px 18px rgba(27, 61, 36, 0.12);
+      }
+    }
+
+    /* Ready to deliver */
+    .orders-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr;
+    }
+
+    .order {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-check {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .order-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .order-head h2 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .route {
+      display: grid;
+      gap: 10px;
+    }
+
+    .route .lbl {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .route p {
+      margin: 0;
+    }
+
+    .order-foot {
+      margin-top: auto;
+      display: grid;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .collect {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+
+    .order-foot .btn {
+      display: block;
+      cursor: pointer;
+    }
+
+    .done-note {
+      margin: 0;
+      text-align: center;
+      color: var(--green);
+      font-weight: 700;
+      padding: 10px;
+    }
+
+    .count {
+      display: inline-block;
+      background: #fff3d6;
+      color: #7a5600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    /* CSS-only demo: Ready, then Picked up, then Delivered */
+    .v-picked,
+    .v-done,
+    .order-foot .btn.v-picked,
+    .done-note.v-done {
+      display: none;
+    }
+
+    .pick-check:checked~* .v-ready {
+      display: none;
+    }
+
+    .pick-check:checked~* .v-picked {
+      display: inline;
+    }
+
+    .pick-check:checked~.order-foot .btn.v-picked {
+      display: block;
+    }
+
+    .deliv-check:checked~* .v-picked {
+      display: none;
+    }
+
+    .deliv-check:checked~.order-foot .btn.v-picked {
+      display: none;
+    }
+
+    .deliv-check:checked~* .v-done {
+      display: inline;
+    }
+
+    .deliv-check:checked~.order-foot .done-note.v-done {
+      display: block;
+    }
+
+    .pick-check:checked~.order-head .badge {
+      background: #dde9f7;
+      color: #1e4a7a;
+    }
+
+    .deliv-check:checked~.order-head .badge {
+      background: #dff1d8;
+      color: #1f5a2a;
+    }
+
+    .pick-check:focus-visible~.order-foot .btn.v-ready,
+    .deliv-check:focus-visible~.order-foot .btn.v-picked {
+      outline: 3px solid var(--sun);
+      outline-offset: 2px;
+    }
+
+    @media (min-width: 768px) {
+      .orders-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .orders-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <input type="checkbox" id="nav-check" class="nav-check" aria-label="Open menu">
+    <div class="header-bar">
+      <a class="brand" href="transporter-view.html">FarmBay</a>
+      <label class="nav-toggle" for="nav-check">Menu</label>
+    </div>
+    <ul class="main-nav" id="mainNav">
+      <li><a href="transporter-view.html" aria-current="page">Ready to deliver</a></li>
+      <li><a href="transporter-history.html">Delivery history</a></li>
+      <li><a href="login.html">Log out</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <h1>Ready to deliver</h1>
+    <p class="lead">Collect each order from the producer, then deliver it to the member.</p>
+    <span class="count">4 orders ready</span>
+
+    <section class="orders-grid" aria-label="Orders ready to deliver">
+      <article class="order">
+        <input type="checkbox" id="pk1051" class="step-check pick-check">
+        <input type="checkbox" id="dl1051" class="step-check deliv-check">
+        <div class="order-head">
+          <h2>Order #1051</h2>
+          <span class="badge"><span class="v-ready">Ready for pickup</span><span class="v-picked">Picked up</span><span
+              class="v-done">Delivered</span></span>
+        </div>
+        <div class="route">
+          <p><span class="lbl">Pick up from</span>Green Valley Farm · Thermi</p>
+          <p><span class="lbl">Deliver to</span>Maria K. · Nikis 25, Kalamaria</p>
+        </div>
+        <p class="meta">2 items · 18 km</p>
+        <div class="order-foot">
+          <div class="collect"><span>Collect on delivery</span><span>€9.20</span></div>
+          <label for="pk1051" class="btn v-ready">Mark as picked up</label>
+          <label for="dl1051" class="btn v-picked">Mark as delivered</label>
+          <p class="done-note v-done">✓ Delivered</p>
+        </div>
+      </article>
+      <article class="order">
+        <input type="checkbox" id="pk1052" class="step-check pick-check">
+        <input type="checkbox" id="dl1052" class="step-check deliv-check">
+        <div class="order-head">
+          <h2>Order #1052</h2>
+          <span class="badge"><span class="v-ready">Ready for pickup</span><span class="v-picked">Picked up</span><span
+              class="v-done">Delivered</span></span>
+        </div>
+        <div class="route">
+          <p><span class="lbl">Pick up from</span>Green Valley Farm · Thermi</p>
+          <p><span class="lbl">Deliver to</span>Nikos P. · Agiou Dimitriou 8, Panorama</p>
+        </div>
+        <p class="meta">2 items · 14 km</p>
+        <div class="order-foot">
+          <div class="collect"><span>Collect on delivery</span><span>€6.60</span></div>
+          <label for="pk1052" class="btn v-ready">Mark as picked up</label>
+          <label for="dl1052" class="btn v-picked">Mark as delivered</label>
+          <p class="done-note v-done">✓ Delivered</p>
+        </div>
+      </article>
+      <article class="order">
+        <input type="checkbox" id="pk1055" class="step-check pick-check">
+        <input type="checkbox" id="dl1055" class="step-check deliv-check">
+        <div class="order-head">
+          <h2>Order #1055</h2>
+          <span class="badge"><span class="v-ready">Ready for pickup</span><span class="v-picked">Picked up</span><span
+              class="v-done">Delivered</span></span>
+        </div>
+        <div class="route">
+          <p><span class="lbl">Pick up from</span>Olympus Bees · Panorama</p>
+          <p><span class="lbl">Deliver to</span>Anna D. · Egnatia 112, Kalamaria</p>
+        </div>
+        <p class="meta">1 item · 12 km</p>
+        <div class="order-foot">
+          <div class="collect"><span>Collect on delivery</span><span>€18.00</span></div>
+          <label for="pk1055" class="btn v-ready">Mark as picked up</label>
+          <label for="dl1055" class="btn v-picked">Mark as delivered</label>
+          <p class="done-note v-done">✓ Delivered</p>
+        </div>
+      </article>
+      <article class="order">
+        <input type="checkbox" id="pk1056" class="step-check pick-check">
+        <input type="checkbox" id="dl1056" class="step-check deliv-check">
+        <div class="order-head">
+          <h2>Order #1056</h2>
+          <span class="badge"><span class="v-ready">Ready for pickup</span><span class="v-picked">Picked up</span><span
+              class="v-done">Delivered</span></span>
+        </div>
+        <div class="route">
+          <p><span class="lbl">Pick up from</span>Pindos Dairy · Oraiokastro</p>
+          <p><span class="lbl">Deliver to</span>Eleni S. · Mitropoleos 4, Thermi</p>
+        </div>
+        <p class="meta">1 item · 15 km</p>
+        <div class="order-foot">
+          <div class="collect"><span>Collect on delivery</span><span>€8.20</span></div>
+          <label for="pk1056" class="btn v-ready">Mark as picked up</label>
+          <label for="dl1056" class="btn v-picked">Mark as delivered</label>
+          <p class="done-note v-done">✓ Delivered</p>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+
+</html>

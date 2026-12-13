@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delivery history</title>
+  <style>
+    :root {
+      --green: #2f6b3a;
+      --green-dark: #1b3d24;
+      --leaf: #8fbf6a;
+      --sun: #e0a526;
+      --bg: #f2f5ef;
+      --card: #ffffff;
+      --ink: #1d2a20;
+      --muted: #5d6b60;
+      --line: #dbe3d6;
+      --danger: #b3382c;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--green);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--sun);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    /* App header + navigation (mobile first) */
+    .site-header {
+      background: var(--green-dark);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .nav-toggle {
+      background: none;
+      border: 1px solid var(--leaf);
+      color: #fff;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .main-nav {
+      display: none;
+      list-style: none;
+      margin: 0;
+      padding: 0 16px 12px;
+    }
+
+    .nav-check {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .nav-check:checked~.main-nav {
+      display: block;
+    }
+
+    .nav-check:focus-visible~.header-bar .nav-toggle {
+      outline: 3px solid var(--sun);
+      outline-offset: 2px;
+    }
+
+    .main-nav a {
+      display: block;
+      padding: 12px 8px;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+
+    .main-nav a:hover,
+    .main-nav a[aria-current="page"] {
+      background: var(--green);
+    }
+
+    /* Layout */
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin: 0 0 4px;
+    }
+
+    .lead {
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+
+    .toolbar {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .toolbar input,
+    .toolbar select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 1rem;
+      background: #fff;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-img {
+      height: 150px;
+      background: linear-gradient(135deg, var(--leaf), var(--green));
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .card-body h2 {
+      font-size: 1.1rem;
+      margin: 0;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .price {
+      font-weight: 700;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 10px;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--green);
+      background: var(--green);
+      color: #fff;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background: var(--green-dark);
+    }
+
+    .btn.secondary {
+      background: #fff;
+      color: var(--green);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn.fav[aria-pressed="true"] {
+      background: var(--sun);
+      border-color: var(--sun);
+      color: var(--ink);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: #fff3d6;
+      color: #7a5600;
+    }
+
+    .badge.ready,
+    .badge.delivered,
+    .badge.active {
+      background: #dff1d8;
+      color: #1f5a2a;
+    }
+
+    .badge.blocked {
+      background: #f8dcd8;
+      color: var(--danger);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: #eaf0e6;
+      font-size: 0.9rem;
+    }
+
+    /* Medium: tablets (>= 768px) */
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .toolbar {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+
+      main {
+        padding: 28px 24px 56px;
+      }
+    }
+
+    /* Large: desktop (>= 1100px): nav moves inline */
+    @media (min-width: 1100px) {
+      .nav-toggle {
+        display: none;
+      }
+
+      .header-bar {
+        padding-bottom: 0;
+      }
+
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+      }
+
+      .header-bar,
+      .main-nav {
+        max-width: none;
+        margin: 0;
+      }
+
+      .main-nav,
+      .nav-check:checked~.main-nav {
+        display: flex;
+        gap: 4px;
+        padding: 0;
+      }
+
+      .main-nav a {
+        padding: 10px 14px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+
+      .btn,
+      .card {
+        transition: box-shadow 0.15s, background 0.15s;
+      }
+
+      .card:hover {
+        box-shadow: 0 6px 18px rgba(27, 61, 36, 0.12);
+      }
+    }
+
+    /* Delivery history */
+    .stats {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 1fr;
+      margin-bottom: 20px;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .stat .num {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .stat .label {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .orders-table td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 767px) {
+
+      .orders-table,
+      .orders-table tbody,
+      .orders-table tr,
+      .orders-table td {
+        display: block;
+        min-width: 0;
+        width: 100%;
+      }
+
+      .orders-table thead {
+        display: none;
+      }
+
+      .orders-table tr {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .orders-table td {
+        border: 0;
+        padding: 4px 0;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .stats {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .orders-table td[data-label]::before {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <input type="checkbox" id="nav-check" class="nav-check" aria-label="Open menu">
+    <div class="header-bar">
+      <a class="brand" href="transporter-view.html">FarmBay</a>
+      <label class="nav-toggle" for="nav-check">Menu</label>
+    </div>
+    <ul class="main-nav" id="mainNav">
+      <li><a href="transporter-view.html">Ready to deliver</a></li>
+      <li><a href="transporter-history.html" aria-current="page">Delivery history</a></li>
+      <li><a href="login.html">Log out</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <h1>Delivery history</h1>
+    <p class="lead">Every order you have delivered, newest first.</p>
+
+    <section class="stats" aria-label="Summary">
+      <div class="stat"><span class="num">8</span><span class="label">Deliveries completed</span></div>
+      <div class="stat"><span class="num">78 km</span><span class="label">Distance driven</span></div>
+      <div class="stat"><span class="num">€68.90</span><span class="label">Collected on delivery</span></div>
+    </section>
+
+    <div class="toolbar">
+      <label class="sr-only" for="q">Search deliveries</label>
+      <input id="q" type="search" placeholder="Search by order number or place">
+      <label class="sr-only" for="range">Date range</label>
+      <select id="range">
+        <option>All time</option>
+        <option>Last 7 days</option>
+        <option>Last 30 days</option>
+      </select>
+      <label class="sr-only" for="sort">Sort</label>
+      <select id="sort">
+        <option>Newest first</option>
+        <option>Oldest first</option>
+        <option>Longest distance</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Date</th>
+            <th>Picked up from</th>
+            <th>Delivered to</th>
+            <th>Distance</th>
+            <th>Collected</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Order">#1050</td>
+            <td data-label="Date">06 Dec 2026</td>
+            <td data-label="Picked up from">Olympus Bees · Panorama</td>
+            <td data-label="Delivered to">Anna D. · Kalamaria</td>
+            <td data-label="Distance">12 km</td>
+            <td data-label="Collected">€4.70</td>
+            <td data-label="Status"><span class="badge delivered">Delivered</span></td>
+          </tr>
+          <tr>
+            <td data-label="Order">#1049</td>
+            <td data-label="Date">05 Dec 2026</td>
+            <td data-label="Picked up from">Green Valley Farm · Thermi</td>
+            <td data-label="Delivered to">Petros L. · Toumba</td>
+            <td data-label="Distance">16 km</td>
+            <td data-label="Collected">€6.60</td>
+            <td data-label="Status"><span class="badge delivered">Delivered</span></td>
+          </tr>
+          <tr>
+            <td data-label="Order">#1047</td>
+            <td data-label="Date">04 Dec 2026</td>
+            <td data-label="Picked up from">Green Valley Farm · Thermi</td>
+            <td data-label="Delivered to">Dimitris V. · Thermi</td>
+            <td data-label="Distance">3 km</td>
+            <td data-label="Collected">€5.60</td>
+            <td data-label="Status"><span class="badge delivered">Delivered</span></td>
+          </tr>
+          <tr>
+            <td data-label="Order">#1046</td>
+            <td data-label="Date">03 Dec 2026</td>
+            <td data-label="Picked up from">Pindos Dairy · Oraiokastro</td>
+            <td data-label="Delivered to">Katerina A. · Pylaia</td>
+            <td data-label="Distance">19 km</td>
+            <td data-label="Collected">€5.80</td>
+            <td data-label="Status"><span class="badge delivered">Delivered</span></td>
+          </tr>
+          <tr>
+            <td data-label="Order">#1045</td>
+            <td data-label="Date">01 Dec 2026</td>
+            <td data-label="Picked up from">Veria Orchards · Kalamaria</td>
+            <td data-label="Delivered to">Yannis R. · Kalamaria</td>
+            <td data-label="Distance">2 km</td>
+            <td data-label="Collected">€14.00</td>
+            <td data-label="Status"><span class="badge delivered">Delivered</span></td>
+          </tr>
+          <tr>
+            <td data-label="Order">#1044</td>
+            <td data-label="Date">30 Nov 2026</td>
+            <td data-label="Picked up from">Green Valley Farm · Thermi</td>
+            <td data-label="Delivered to">Eleni S. · Thermi</td>
+            <td data-label="Distance">3 km</td>
+            <td data-label="Collected">€7.20</td>
+            <td data-label="Status"><span class="badge delivered">Delivered</span></td>
+          </tr>
+          <tr>
+            <td data-label="Order">#1043</td>
+            <td data-label="Date">28 Nov 2026</td>
+            <td data-label="Picked up from">Green Valley Farm · Thermi</td>
+            <td data-label="Delivered to">Maria K. · Kalamaria</td>
+            <td data-label="Distance">18 km</td>
+            <td data-label="Collected">€7.00</td>
+            <td data-label="Status"><span class="badge delivered">Delivered</span></td>
+          </tr>
+          <tr>
+            <td data-label="Order">#1041</td>
+            <td data-label="Date">27 Nov 2026</td>
+            <td data-label="Picked up from">Olympus Bees · Panorama</td>
+            <td data-label="Delivered to">Sofia M. · Pylaia</td>
+            <td data-label="Distance">5 km</td>
+            <td data-label="Collected">€18.00</td>
+            <td data-label="Status"><span class="badge delivered">Delivered</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+
+</html>
